@@ -68,7 +68,7 @@
 	},
 	"devDependencies": {
 		"@misskey-dev/emoji-assets": "17.0.3",
-		"@misskey-dev/summaly": "npm:@tiramiss-community/chiramiss@0.2.1",
+		"@misskey-dev/summaly": "npm:@tiramiss-community/chiramiss@0.3.0",
 		"@playwright/test": "1.66.0",
 		"@rollup/plugin-json": "6.2.0",
 		"@rollup/pluginutils": "5.6.1",
