@@ -6,6 +6,7 @@
 import ms from 'ms';
 import { Injectable } from '@nestjs/common';
 import { pageNameSchema } from '@/models/Page.js';
+import { MAX_PAGE_BLOCKS } from '@/const.js';
 import { Endpoint } from '@/server/api/endpoint-base.js';
 import { ApiError } from '../../error.js';
 
@@ -46,7 +47,7 @@ export const paramDef = {
 		title: { type: 'string' },
 		name: { ...pageNameSchema, minLength: 1 },
 		summary: { type: 'string', nullable: true },
-		content: { type: 'array', items: {
+		content: { type: 'array', maxItems: MAX_PAGE_BLOCKS, items: {
 			type: 'object', additionalProperties: true,
 		} },
 		variables: { type: 'array', items: {

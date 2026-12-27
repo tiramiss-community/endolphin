@@ -397,5 +397,7 @@ export function convertRedisOptions(options: RedisOptionsSource, host: string, p
 		family: options.family ?? 0,
 		keyPrefix: `${prefix}:`,
 		db: options.db ?? 0,
+		// ioredis v6 の既定 (RESP3) ではなく、v5 と同じ RESP2 を既定にする
+		protocol: options.protocol ?? 2,
 	};
 }

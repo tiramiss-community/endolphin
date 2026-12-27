@@ -1,6 +1,6 @@
 # syntax = docker/dockerfile:1.27
 
-ARG NODE_VERSION=26.13.1-trixie
+ARG NODE_VERSION=26.15.1-trixie
 
 # build assets & compile TypeScript
 
@@ -53,6 +53,8 @@ COPY --link ["pnpm-lock.yaml", "pnpm-workspace.yaml", "package.json", "./"]
 COPY --link ["scripts", "./scripts"]
 COPY --link ["patches", "./patches"]
 COPY --link ["packages/backend/package.json", "./packages/backend/"]
+# pnpm deploy needs the direct Git dependency declaration for aiscript-vscode to verify the shared lockfile.
+COPY --link ["packages/frontend/package.json", "./packages/frontend/"]
 COPY --link ["packages/i18n/package.json", "./packages/i18n/"]
 COPY --link ["packages/misskey-js/package.json", "./packages/misskey-js/"]
 

@@ -168,8 +168,9 @@ export class LocaleInliner {
 		if (shared.size < 1) {
 			throw new Error('No shared chunks detected; locale deduplication is not working.');
 		}
-		if (shared.size < 80 || shared.size > 170) {
-			throw new Error(`Shared chunk count ${shared.size} is outside the expected band [80, 170]; chunking may have changed. Re-verify locale deduplication.`);
+		// Grouping static boot dependencies into "startup" in 2026.12.1 reduced the shared count from 106 to 48.
+		if (shared.size < 30 || shared.size > 70) {
+			throw new Error(`Shared chunk count ${shared.size} is outside the expected band [30, 70]; chunking may have changed. Re-verify locale deduplication.`);
 		}
 	}
 
